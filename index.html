@@ -1,0 +1,82 @@
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Triển khai Phần mềm — Demo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo pulse">SD</div>
+<div>
+<h1>Triển khai phần mềm — Mô phỏng trang trình bày</h1>
+<p class="lead">Tổng quan, pipeline CI/CD, công cụ phổ biến và một ví dụ cấu hình deploy.</p>
+<nav class="navigation">
+<a href="index.html" class="active">Trang 1</a>
+<a href="index2.html">Trang 2</a>
+<a href="index3.html">Trang 3</a>
+</nav>
+</div>
+<div>
+<h1>Triển khai phần mềm — Mô phỏng trang trình bày</h1>
+<p class="lead">Tổng quan, pipeline CI/CD, công cụ phổ biến và một ví dụ cấu hình deploy.</p>
+</div>
+</header>
+
+
+<div class="grid">
+<main>
+<section class="card">
+<div class="section-title"><h2>1. Tổng quan</h2><span class="chip">Quy trình | Best practices</span></div>
+<p class="muted">Triển khai phần mềm (software deployment) bao gồm các bước chuẩn bị, xây dựng, kiểm thử, vận chuyển và đưa vào môi trường chạy.</p>
+</section>
+
+
+<section class="card">
+<div class="section-title"><h2>2. Pipeline CI/CD</h2><span class="chip">Tự động hóa</span></div>
+<div class="pipeline">
+<div class="stage"><strong>Code</strong><small>Local / Repo</small></div>
+<div class="arrow"></div>
+<div class="stage"><strong>Build</strong><small>Compile / Package</small></div>
+<div class="arrow"></div>
+<div class="stage"><strong>Test</strong><small>Unit / Integration</small></div>
+<div class="arrow"></div>
+<div class="stage"><strong>Release</strong><small>Staging → Prod</small></div>
+<div class="arrow"></div>
+<div class="stage"><strong>Monitor</strong><small>Observability</small></div>
+</div>
+</section>
+
+
+<section class="card">
+<div class="section-title"><h2>3. Công cụ thường dùng</h2><span class="chip">Ví dụ</span></div>
+<ul class="tools">
+<li>Git, GitHub / GitLab</li>
+<li>Docker, Kubernetes</li>
+<li>CI/CD: GitHub Actions, GitLab CI, Jenkins, ArgoCD</li>
+<li>Monitoring: Prometheus, Grafana</li>
+</ul>
+</section>
+
+
+<section class="card code-block">
+<div class="section-title"><h2>4. Ví dụ file Deploy</h2><span class="chip">Snippet</span></div>
+<pre><code>// Dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --production
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["node","server.js"]</code></pre>
+</section>
+</main>
+
+
+<aside class="right">
+<div class="card">
+<div class="section-title"><h2>Dashboard</h2><span class="chip">Theo dõi</span></div>
+<div class="metrics">
+</html>
